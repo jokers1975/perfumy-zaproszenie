@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b0716">
+<title>Zaproszenie do Perfumy</title>
+<meta name="description" content="Połączmy półki z perfumami. Zobaczymy nawzajem swoje kolekcje i życzenia.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Perfumy">
+<meta property="og:title" content="Zaproszenie do Perfumy">
+<meta property="og:description" content="Połączmy półki z perfumami. Zobaczymy nawzajem swoje kolekcje i życzenia.">
+<meta property="og:url" content="https://jokers1975.github.io/perfumy-zaproszenie/">
+<meta property="og:image" content="https://jokers1975.github.io/perfumy-zaproszenie/podglad.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="ikona.png">
+<link rel="apple-touch-icon" href="ikona.png">
+<style>
+:root { --tlo: #1b0716; --karta: #2a1023; --linia: #47213b; --tekst: #fbf1f7; --cichy: #cfaec2; --akcent: #f08cc0; --na-akcencie: #2a0a1e; }
+html { background: var(--tlo); }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--tlo); color: var(--tekst); font: 17px/1.5 -apple-system, system-ui, sans-serif; padding: max(40px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom)); }
+main { max-width: 460px; margin: 0 auto; }
+header { text-align: center; }
+header img { width: 112px; height: 112px; border-radius: 25px; display: block; margin: 0 auto 14px; }
+header span { color: var(--cichy); font-size: 15px; font-weight: 600; }
+h1 { font-size: 30px; line-height: 1.15; letter-spacing: -.02em; margin: 18px 0 10px; text-wrap: balance; }
+header p { color: var(--cichy); text-wrap: pretty; }
+.otworz { display: block; margin: 26px 0 10px; padding: 16px; border-radius: 16px; background: var(--akcent); color: var(--na-akcencie); font-weight: 700; font-size: 18px; text-align: center; text-decoration: none; }
+.otworz:active { opacity: .8; }
+.otworz:focus-visible { outline: 3px solid var(--tekst); outline-offset: 3px; }
+.pod { color: var(--cichy); font-size: 14px; text-align: center; }
+section { background: var(--karta); border: 1px solid var(--linia); border-radius: 18px; padding: 18px; margin-top: 16px; }
+h2 { font-size: 17px; margin-bottom: 6px; }
+section p { color: var(--cichy); font-size: 16px; }
+section p + p { margin-top: 8px; }
+[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="ikona.png" alt="" width="112" height="112">
+    <span>Perfumy</span>
+    <h1>Połączmy nasze półki z perfumami</h1>
+    <p>Bliska osoba chce pokazać Ci swoją kolekcję i życzenia. Ty też pokażesz jej swoje, ale tylko to, na co się zgodzisz.</p>
+  </header>
+
+  <div id="jest" hidden>
+    <a class="otworz" id="link" href="#">Otwórz w aplikacji Perfumy</a>
+    <p class="pod">Zaproszenie jest tylko dla jednej osoby.</p>
+  </div>
+  <section id="brak">
+    <h2>Brakuje zaproszenia</h2>
+    <p>Ten link jest niepełny. Poproś o wysłanie go jeszcze raz i dotknij go bezpośrednio w wiadomości.</p>
+  </section>
+
+  <section>
+    <h2>Twoje konto jest bezpieczne</h2>
+    <p>Nie podajesz tu hasła. Nikt nie dostaje dostępu do Twojego iCloud, zdjęć ani wiadomości.</p>
+    <p>Perfumy przekazują półki przez iCloud, dlatego po dotknięciu przycisku na chwilę może się pojawić adres icloud.com.</p>
+  </section>
+  <section>
+    <h2>Nie masz jeszcze aplikacji?</h2>
+    <p>Najpierw zainstaluj Perfumy na iPhonie, a potem wróć do tej wiadomości. Bez aplikacji zobaczysz tylko stronę logowania iCloud. Nie musisz się tam logować.</p>
+    <p>Aplikacji nie ma jeszcze w App Store. O dostęp poproś osobę, która Cię zaprosiła.</p>
+  </section>
+</main>
+<script>
+// Adres zaproszenia jest po znaku #, więc przeglądarka nie wysyła go na serwer. Otwieramy wyłącznie udostępnienia iCloud.
+(function () {
+  try {
+    var kod = location.hash.slice(1).replace(/-/g, '+').replace(/_/g, '/');
+    var adres = new URL(atob(kod));
+    if (adres.protocol !== 'https:' || ['www.icloud.com', 'share.icloud.com'].indexOf(adres.hostname) < 0 || adres.port || adres.username) return;
+    document.getElementById('link').href = adres.href;
+    document.getElementById('jest').hidden = false;
+    document.getElementById('brak').hidden = true;
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
